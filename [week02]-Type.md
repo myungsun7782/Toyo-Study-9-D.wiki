@@ -1,0 +1,110 @@
+# 📖 Type
+
+Week02 에서는 비슷한 요소(상수, 변수, 함수)들을 추상화해 타입을 정의해보고, 객체지향적 관점에서 인스턴스가 서로 상호작용을 할 수 있도록 해보았습니다. 스터디가 끝난 뒤, 팀원 각자 느낀 점들을 작성했습니다.
+
+
+## ⏳ Time Table
+09:10 ~ 10:00 - Step 01 학습
+
+10:00 ~ 11:00 - Step 01 예제 코드 리뷰
+
+11:00 ~ 12:00 - Step 02 학습
+
+12:00 ~ 12:30 - Step 02 예제 코드 리뷰
+
+## 🗒️ 배운 점
+### ✅ Struct, Class 선택 
+![](https://hackmd.io/_uploads/HyrsaPmEh.png)
+- 구조체를 default로 사용
+- Objective-C 와 상호 운용성이 필요할 경우 클래스를 사용
+- 데이터의 identity를 제어해야 하는 경우 클래스를 사용
+  - identity: 참조하는 주소값이라고 생각하면 쉬움
+  - ex. Person type의 mary 라는 인스턴스의 몸무게를 변경하고 싶을 때, struct로 선언하고 몸무게를 변경해주면, 이름은 똑같지만 몸무게는 다른 새로운 mary가 생성됨
+- 공통 동작이 있다면 구조체와 프로토콜을 이용
+
+- [참고](https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes)
+
+### ✅ Class의 default initializers
+- class는 initializer 를 제공하지 않는다 (X)
+- class는 memeber-wise initializer 를 제공하지 않는다 (O)
+- class와 structure의 모든 프로퍼티가 기본값으로 초기화되어있을 때, default initializer는 기본값으로 설정된 새 인스턴스를 만든다
+``` swift
+class ShoppingListItem {
+    var name: String?
+    var quantity = 1
+    var purchased = false
+}
+var item = ShoppingListItem()
+```
+- 위 예제에서는 `ShoppingListItem`클래스의 default initializer를 사용하여 새 인스턴스를 만든다.
+- `name` 프로퍼티는 Optional String 타입이므로 코드에 초기값이 작성되지 않더라도 `nil`을 자동으로 받는다. 
+- [참고](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization#Default-Initializers)
+
+### ✅ Struct, Class 타입 내 작성 순서
+swift 공식 문서의 예시에 따르면 다음과 같은 순서로 작성한다.
+1. 프로퍼티
+2. init
+3. 메서드
+- [참고](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization#Optional-Property-Types)
+
+### ✅ Collection 타입의 indices 프로퍼티
+- 정의
+  `var indices: Self.Indices { get }`
+- 사용 예시
+  - `productsList`에 subscript를 이용하여 접근하기 전에, index number가 유효한지 확인하는 코드
+``` swift
+let productsList: [Product] = [.ballPointPen, .tumbler, .diary, .ecoBag, .mug, .hoodie]
+private func isValidProductsNumber(_ number: Int) -> Bool {
+    if productsList.indices.contains(number) {
+        return true
+    }
+    return false
+}
+```
+- [참고](https://developer.apple.com/documentation/swift/collection/indices-swift.property-9kkbf)
+
+### ✅ CustomStringConvertible 프로토콜
+- 정의
+  - `protocol CustomStringConvertible`
+  - 이 프로토콜을 따르는 타입은 사용자 정의에 따른 텍스트 출력이 가능
+- 사용 방법
+  - 프로토콜 채택 후, `description`프로퍼티를 통해 출력 방식을 설정하면 됨 
+- 사용 예시
+``` swift
+enum Product: CustomStringConvertible {
+    case ballPointPen
+    case tumbler
+    
+    var description: String {
+        switch self {
+        case .ballPointPen:
+            return "볼펜"
+        case .tumbler:
+            return "텀블러"
+        }
+    }
+}
+print(Product.tumbler)
+// prints "텀블러"
+```
+- [참고](https://developer.apple.com/documentation/swift/customstringconvertible)
+
+### ✅ main.swift 파일이 존재해야하는 이유
+- 실행 파일을 만들기 위해 컴파일할 때 파일이나 모듈로 어떻게 구성되는지에 관계 없이 top-level 진입 점을 표시하는 다음 접근법 중 하나를 이용한다.
+  - main attribute
+  - NSApplicationMain attribute
+  - UIApplicationMain attribute
+  - main.swift 파일
+  - top-level 실행 코드를 포함하는 파일
+- `Expressions are not allowed at top level` error
+  - top-level 코드를 포함하는 파일이 아닌 파일에서 실행을 시켜주면 나타나는 에러
+  - 모든 파일에서 top-level 코드가 허용되어 있으면 프로그램의 시작 위치를 결정하는 것이 어렵기 때문에 위와 같은 규칙이 생성된 것으로 보임
+- [참고](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/declarations/#Top-Level-Code)
+
+
+
+## 💭 느낀 점
+### Mary
+- 한정된 스터디 시간으로 인해 기능분리 및 가독성에 많이 신경쓰지 못하고 구현했던 것 같아 아쉬웠습니다.
+- 구현한 코드를 다른 스터디원에게 설명하면서 잘못 알았던 개념을 정리할 수 있어 좋았습니다.
+- 서포터즈가 있어서 궁금한 것들을 바로바로 여쭤볼 수 있어 좋았습니다. 서포터즈분이 답변도 이해하기 쉽게 말씀해주시고 참고 자료도 공유해주셔서 공부에 많은 도움이 되었습니다.
