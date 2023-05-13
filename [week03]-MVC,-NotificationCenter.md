@@ -18,11 +18,9 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 ## 🗒️ 배운 점
 ### ✅ Title1
 ![](그림링크)
-- 
-- 
-- 
-- 
-
+- small title
+  - text
+  - text
 - [참고](참고링크)
 
 ### ✅ Title1
