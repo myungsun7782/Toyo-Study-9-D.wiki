@@ -38,7 +38,7 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 - NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
   - text
   - text
-- aaddObserver(_:selector:name:object:) method
+- addObserver(_:selector:name:object:) method
   - 이벤트를 수신 대상 객체에 등록합
 - post(name:object:) method
   - 이벤트를 발생
