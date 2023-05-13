@@ -37,11 +37,13 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 - [참고](참고링크)
 
 ### ✅ NotificationCenter
-- NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. NotificationCenter를 사용하면 한 객체가 이벤트를 발생시키고 다른 객체가 이를 수신할 수 있습니다. post 메소드를 사용하여 이벤트를 발생시키고, addObserver(_:selector:name:object:) 메소드를 사용하여 이벤트를 수신 대상 객체에 등록합니다.
+- NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
   - text
   - text
-- addObserber method
-- post method
+- aaddObserver(_:selector:name:object:) method
+  - 이벤트를 수신 대상 객체에 등록합
+- post(name:object:) method
+  - 이벤트를 발생
 - 
 - object parameter
   - object 매개변수는 이벤트의 발송 객체를 지정하는 역할을 합니다. 이 값을 nil로 지정하면 모든 객체로부터 이벤트를 수신할 수 있습니다. 하지만, 발송 객체를 지정하면 해당 객체에서만 발생한 이벤트를 수신할 수 있습니다. 따라서 object 매개변수는 이벤트 수신의 범위를 제한하는 데 사용할 수 있습니다.
