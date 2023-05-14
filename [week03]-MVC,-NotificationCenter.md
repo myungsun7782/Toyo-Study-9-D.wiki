@@ -29,24 +29,26 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 - **대화 방법**
   - `Controller`는 `Model`과 `View`에 직접 지시를 할 수 있지만 `Model`과 `View`는 `Controller`에 직접적으로 알릴 수 없습니다.
-  ![](https://hackmd.io/_uploads/HkQFQA643.png)
+![스크린샷 2023-05-14 오후 12 53 51](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/ccf2b8c2-919e-4976-ad58-dc06ed8ef2e2)
 
 <details>
 <summary>대화 방법 세부 사항</summary>
-    
+
 - View -> Controller
-    ![](https://hackmd.io/_uploads/H1jKY0pNh.png)
-    - Controller는 View에서 발생할 수 있는 action에 대한 target을 만들어둡니다.
+
+![스크린샷 2023-05-14 오후 12 54 29](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/a17e2cb4-9f5a-48a4-96fd-84ffafdb6095)
+- Controller는 View에서 발생할 수 있는 action에 대한 target을 만들어둡니다.
     - View에서 유저의 action이 발생할 경우 Controller에 있는 target이 이를 받아들이고 작업을 수행합니다.
 
 - Model → Controller
-    ![](https://hackmd.io/_uploads/rJZjYAaV3.png)
-    - Model은 Observer 패턴의 **Notification**과 **KVO**(Key Value Observation)를 통해 Controller에게 알립니다.
+
+![스크린샷 2023-05-14 오후 12 55 19](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/8c432ad0-80af-498e-af5d-28e2afee2e80)
+- Model은 Observer 패턴의 **Notification**과 **KVO**(Key Value Observation)를 통해 Controller에게 알립니다.
     - Notification과 KVO는 일을 수행하는 객체(publisher)가 진행하던 작업이 끝나면 자신들을 구독 중인 객체들(subscribers)에게 신호를 보내는 방식입니다.
     - 간단하게 설명하자면, 작업이 완료됐을 때 라디오 센터에서 전파를 보내는 것처럼Controller에게 신호를 보내는 것입니다.
 
 </details>
-    
+
 - **장점**
     - 다른 패턴에 비해 코드량이 적습니다.
     - 애플에서 기본적으로 지원하고 있는 패턴이기 때문에 **쉽게 접근**할 수 있습니다.
@@ -62,10 +64,7 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
     - Life Cycle 관리 뿐만아니라, delegate나 datasource 관리, 네트워크 요청, DB에 데이터 요청 등 많은 코드가 Controller에 작성되면 Controller의 크기는 비대해지고 내부 구조는 복잡해지게 됩니다.
     - 이런 상황을 비유해 많은 사람들이 Massive View Controller라고 부르기도 합다.
     - 이렇게 복잡해진 코드는 프로젝트 규모가 커질수록 유지보수하기 힘들게 만듭니다.
-
 - [참고 - 동영상](https://www.edwith.org/swiftapp/lecture/26620?isDesc=false)
-
-
 
 ### ✅ NotificationCenter
 - NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
