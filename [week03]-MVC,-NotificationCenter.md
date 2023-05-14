@@ -56,23 +56,24 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
     - 개발 속도가 빠르기 때문에 아키텍처가 중요하지 않을 때 사용하거나 규모가 작은 프로젝트에서 사용하기 좋습니다.
 
 - **단점**
-    ![](https://hackmd.io/_uploads/r1UyL0aVh.png)
-    - 우선 위의 사진과 같이 `View`와 `Controller`가 너무 **밀접하게** 연결되어 있습니다.
-    - `ViewController`에서 볼 수 있듯이, `View`와 `Controller`가 붙어 있으며, `Controller`가 `View`의 `Life Cycle`까지 관리하기 때문에 `View`와 `Controller`를 분리하기 어렵습니다.
-    - 이렇게 되면 재사용성이 떨어지고, 유닛 테스트를 진행하기 힘들어집니다.
-    - 또한 대부분의 코드가 `Controller`에 **밀집될 수 있습니다**.
-    - `Life Cycle` 관리 뿐만아니라, `delegate`나 `datasource` 관리, 네트워크 요청, DB에 데이터 요청 등 많은 코드가 `Controller`에 작성되면 `Controller`의 크기는 비대해지고 내부 구조는 복잡해지게 됩니다.
-    - 이런 상황을 비유해 많은 사람들이 `Massive View Controller`라고 부르기도 합다.
-    - 이렇게 복잡해진 코드는 프로젝트 규모가 커질수록 유지보수하기 힘들게 만듭니다.
+
+![스크린샷 2023-05-14 오후 1 03 29](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/dfff7a4d-95d1-40d6-81d1-91acee81f005)
+- 우선 위의 사진과 같이 `View`와 `Controller`가 너무 **밀접하게** 연결되어 있습니다.
+- `ViewController`에서 볼 수 있듯이, `View`와 `Controller`가 붙어 있으며, `Controller`가 `View`의 `Life Cycle`까지 관리하기 때문에 `View`와 `Controller`를 분리하기 어렵습니다.
+- 이렇게 되면 재사용성이 떨어지고, 유닛 테스트를 진행하기 힘들어집니다.
+- 또한 대부분의 코드가 `Controller`에 **밀집될 수 있습니다**.
+- `Life Cycle` 관리 뿐만아니라, `delegate`나 `datasource` 관리, 네트워크 요청, DB에 데이터 요청 등 많은 코드가 `Controller`에 작성되면 `Controller`의 크기는 비대해지고 내부 구조는 복잡해지게 됩니다.
+- 이런 상황을 비유해 많은 사람들이 `Massive View Controller`라고 부르기도 합다.
+- 이렇게 복잡해진 코드는 프로젝트 규모가 커질수록 유지보수하기 힘들게 만듭니다.
 - [참고 - 동영상](https://www.edwith.org/swiftapp/lecture/26620?isDesc=false)
 
 ### ✅ NotificationCenter
 - `NotificationCenter`는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
   - text
   - text
-- `addObserver``(_:selector:name:object:) method`
+- `addObserver(_:selector:name:object:) method`
   - 이벤트를 수신 대상 객체에 등록합
-- `post``(name:object:) method`
+- `post(name:object:) method`
   - 이벤트를 발생
 - 
 - `object parameter`
@@ -115,9 +116,9 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 
 ### Karen :otter: 
-- MVC패턴에 대해 완벽하게 이해를 하지 못한 것 같습니다. 특히 구분을 명확하게 짓는다는 것이 가장 큰 어려움인 것 같습니다. 스토리보드를 View로 보는게 맞을지 ViewController로 보는 것이 맞는지도 결론이 쉽게 나지 않는 것 같습니다.
+- `MVC`패턴에 대해 완벽하게 이해를 하지 못한 것 같습니다. 특히 구분을 명확하게 짓는다는 것이 가장 큰 어려움인 것 같습니다. 스토리보드를 `View`로 보는게 맞을지 `ViewController`로 보는 것이 맞는지도 결론이 쉽게 나지 않는 것 같습니다.
 - 금요일 '스터디 스크럼' 때 'mungsun'이 실험 1의 예시를 들어가면서 설명해주셨던 부분이 큰 도움이 된 것 같습니다.
-- 분명 설명을 들을 때는 이해했다고 생각되어졌는데 막상 설명하려고 하니 아무것도 생각나지 않는 것을 보면 완벽하게 이해하지 못한 것 같습니다. mungsun이 한 번 설명해 달라고 했을 때 어영 부영 이해했다고 착각하지 않고, 현재 이해 상태를 다시 한번 더 체크할 수 있는 기회라 좋은 것 같습니다.
+- 분명 설명을 들을 때는 이해했다고 생각되어졌는데 막상 설명하려고 하니 아무것도 생각나지 않는 것을 보면 완벽하게 이해하지 못한 것 같습니다. `mungsun`이 한 번 설명해 달라고 했을 때 어영 부영 이해했다고 착각하지 않고, 현재 이해 상태를 다시 한번 더 체크할 수 있는 기회라 좋은 것 같습니다.
 
 ### Kyungmin
 
