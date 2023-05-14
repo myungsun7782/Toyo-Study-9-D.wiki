@@ -41,10 +41,9 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 - Model → Controller
     ![](https://hackmd.io/_uploads/rJZjYAaV3.png)
-    - Model은 Observer 패턴( Observer 패턴에 관한 내용은 다른 글에서 따로 정리하도록 하겠다. )의 **Notification**과 **KVO**(Key Value Observation)를 통해 Controller에게 알립니다.
+    - Model은 Observer 패턴의 **Notification**과 **KVO**(Key Value Observation)를 통해 Controller에게 알립니다.
     - Notification과 KVO는 일을 수행하는 객체(publisher)가 진행하던 작업이 끝나면 자신들을 구독 중인 객체들(subscribers)에게 신호를 보내는 방식입니다.
     - 간단하게 설명하자면, 작업이 완료됐을 때 라디오 센터에서 전파를 보내는 것처럼Controller에게 신호를 보내는 것입니다.
-![](https://hackmd.io/_uploads/HyOv9C643.png)
 
 </details>
     
