@@ -16,28 +16,57 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 <br/>
 
 ## 🗒️ 배운 점
-### ✅ Title1
-![](그림링크)
-- small title
-  - text
-  - text
-- [참고](참고링크)
-
 ### ✅ MVC 패턴
-- 정의
+- **정의**
   - 애플에서 기본적으로 지원하는 디자인 패턴
   - `Model + View + Controller`구조의 아키텍처 패턴
 
-- 영역
-  - Model : 앱의 데이터와 비즈니스 로직을 갖고 있습니다
-  - View : 사용자에게 데이터를 보여주거나 UI를 담당합니다.
-  - Controller : Model과 View의 중간다리 열할로 View로부터 사용자의 action을 받아 Model에게 어떤 작업을 해야하는지 알려주거나, Model의 데이터 변화를 View에게 전달하여 View를 어떻게 업데이트 할지 알려줍니다.
+- **영역**
+  - `Model` : 앱의 데이터와 비즈니스 로직을 갖고 있습니다
+  - `View` : 사용자에게 데이터를 보여주거나 UI를 담당합니다.
+  - `Controller` : `Model`과 `View`의 중간다리 열할로 `View`로부터 사용자의 action을 받아 Model에게 어떤 작업을 해야하는지 알려주거나, `Model`의 데이터 변화를 `View`에게 전달하여 `View`를 어떻게 업데이트 할지 알려줍니다.
 
-- 대화 방법
-  - Controller는 Model과 View에 직접 지시를 할 수 있지만 Model과 View는 Controller에 직접적으로 알릴 수 없습니다.
-![스크린샷 2023-05-14 오후 12 14 30](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/8db853e5-4811-462c-9ca5-90cf981d3d30)
 
-- [참고](https://velog.io/@nnnyeong/iOS-MVC-MVVM-Architecture-Pattern)
+- **대화 방법**
+  - `Controller`는 `Model`과 `View`에 직접 지시를 할 수 있지만 `Model`과 `View`는 `Controller`에 직접적으로 알릴 수 없습니다.
+  ![](https://hackmd.io/_uploads/HkQFQA643.png)
+
+<details>
+<summary>대화 방법 세부 사항</summary>
+    
+- View -> Controller
+    ![](https://hackmd.io/_uploads/H1jKY0pNh.png)
+    - Controller는 View에서 발생할 수 있는 action에 대한 target을 만들어둡니다.
+    - View에서 유저의 action이 발생할 경우 Controller에 있는 target이 이를 받아들이고 작업을 수행합니다.
+
+- Model → Controller
+    ![](https://hackmd.io/_uploads/rJZjYAaV3.png)
+    - Model은 Observer 패턴( Observer 패턴에 관한 내용은 다른 글에서 따로 정리하도록 하겠다. )의 **Notification**과 **KVO**(Key Value Observation)를 통해 Controller에게 알립니다.
+    - Notification과 KVO는 일을 수행하는 객체(publisher)가 진행하던 작업이 끝나면 자신들을 구독 중인 객체들(subscribers)에게 신호를 보내는 방식입니다.
+    - 간단하게 설명하자면, 작업이 완료됐을 때 라디오 센터에서 전파를 보내는 것처럼Controller에게 신호를 보내는 것입니다.
+![](https://hackmd.io/_uploads/HyOv9C643.png)
+
+</details>
+    
+- **장점**
+    - 다른 패턴에 비해 코드량이 적습니다.
+    - 애플에서 기본적으로 지원하고 있는 패턴이기 때문에 **쉽게 접근**할 수 있습니다.
+    - 많은 개발자들에게 친숙한 패턴이기 때문에 개발자들이 쉽게 유지보수 할 수 있습니다.
+    - 개발 속도가 빠르기 때문에 아키텍처가 중요하지 않을 때 사용하거나 규모가 작은 프로젝트에서 사용하기 좋습니다.
+
+- **단점**
+    ![](https://hackmd.io/_uploads/r1UyL0aVh.png)
+    - 우선 위의 사진과 같이 View와 Controller가 너무 **밀접하게** 연결되어 있습니다.
+    - ViewController에서 볼 수 있듯이, View와 Controller가 붙어 있으며, Controller가 View의 Life Cycle까지 관리하기 때문에 View와 Controller를 분리하기 어렵습니다.
+    - 이렇게 되면 재사용성이 떨어지고, 유닛 테스트를 진행하기 힘들어집니다.
+    - 또한 대부분의 코드가 Controller에 **밀집될 수 있습니다**.
+    - Life Cycle 관리 뿐만아니라, delegate나 datasource 관리, 네트워크 요청, DB에 데이터 요청 등 많은 코드가 Controller에 작성되면 Controller의 크기는 비대해지고 내부 구조는 복잡해지게 됩니다.
+    - 이런 상황을 비유해 많은 사람들이 Massive View Controller라고 부르기도 합다.
+    - 이렇게 복잡해진 코드는 프로젝트 규모가 커질수록 유지보수하기 힘들게 만듭니다.
+
+- [참고 - 동영상](https://www.edwith.org/swiftapp/lecture/26620?isDesc=false)
+
+
 
 ### ✅ NotificationCenter
 - NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
