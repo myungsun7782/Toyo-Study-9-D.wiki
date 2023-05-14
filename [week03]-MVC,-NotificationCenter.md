@@ -1,4 +1,4 @@
-# 📖 Type
+# 📖 MVC, NotificationCenter
 
 Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewController를 이용해 처리해줬고, Notification Center를 활용해봤습니다. 스터디가 끝난 뒤, 팀원 각자 느낀 점들을 작성했습니다.
 
@@ -83,16 +83,13 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
   - `addObserver`에서의 `object` 매개변수는 옵저버가 관찰할 객체를 지정하는 역할을 하고, `post`에서의 `object` 매개변수는 `Notification`에 추가적인 정보를 담아 전송할 객체를 지정하는 역할을 합니다.
 - [참고](참고링크)
 
-### ✅ Title1
-- small title
-  - text
-  - text
+### ✅ IBAction, IBOulet
+- 역할
+  - 이 둘의 역할은 `StoryBoard`와의 연결고리를 담당합니다. 변수나 함수를 정의할 때 앞에 `@IBAction` 또는 `@IBOulet` 키워드를 통해 `StoryBoard`에서 버튼이나 레이블같은 컴포넌트와 연결이 가능하다.
+  - `IBAction`은 `Event`가 일어난 경우 호출되는 `Action`을 정의해둔 것이고, `IBOutlet`은 값에 접근하기 위한 변수라고 보면 편할 것 같습니다.
 
-- small title
-  - text
-  - text
-
-- [참고](참고링크)
+- 정의
+  - 일단, `Action`과 `Outlet`은 어느 정도 의미가 짐작이 됩니다. 말 그대로 `Action`은 입력이 들어왔을때 어떤 행동을 할 지를 나타내고 `Outlet`은 데이터를 가져오는 것이다. 앞에 있는 `IB`는 `Interface Builder`의 약자입니다. 즉, `IBAction`은 `Interface Builder`를 통해 받아온 정보로 `Action`을 수행하겠다는 의미입니다.
 
 ### ✅ Title1
 - small title
@@ -113,7 +110,9 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 
 ### myungsun
-
+- 예전에 MVC 디자인 패턴에 관해 공부한 적이 있어서, 조금 수월할 것 같았지만, 팀원들에게 설명해주면서 MVC에 대한 이해가 완전한 것이 아니라고 느꼈습니다. 그래서 개인적으로 다시 MVC에 대한 개념을 복습하고, 이번 프로젝트에서 어떻게 적용할지 다시 생각해봐야겠다고 느꼈습니다.
+- NotificationCenter에 대해 같이 이야기해봄으로써 어떻게 사용해야 하는 지 감이 조금 잡히는 거 같습니다. 특히, Gundy(건디)가 NotificationCenter의 예제 코드를 보여주면서 설명해줘서 ‘컴파일 시 구독이 잘 되고 있는지, 올바르게 userInfo의 value를 받아오는지 체크가 불가능하다’ 라는 단점이 이해가 잘 됐습니다.
+- 이번 스터디 시간에도 어떤 개념에 대해 팀원들에게 설명을 함으로써 제가 기존에 알고 있던 개념을 다시 다잡을 수 있었고, 현재 내가 모르는 개념이 어떤 것인지도 알 수 있었습니다.
 
 ### Karen :otter: 
 - `MVC`패턴에 대해 완벽하게 이해를 하지 못한 것 같습니다. 특히 구분을 명확하게 짓는다는 것이 가장 큰 어려움인 것 같습니다. 스토리보드를 `View`로 보는게 맞을지 `ViewController`로 보는 것이 맞는지도 결론이 쉽게 나지 않는 것 같습니다.
