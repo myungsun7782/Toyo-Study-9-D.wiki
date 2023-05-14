@@ -43,9 +43,9 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 - Model → Controller
 
 ![스크린샷 2023-05-14 오후 12 55 19](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/8c432ad0-80af-498e-af5d-28e2afee2e80)
-- Model은 Observer 패턴의 **Notification**과 **KVO**(Key Value Observation)를 통해 Controller에게 알립니다.
-    - Notification과 KVO는 일을 수행하는 객체(publisher)가 진행하던 작업이 끝나면 자신들을 구독 중인 객체들(subscribers)에게 신호를 보내는 방식입니다.
-    - 간단하게 설명하자면, 작업이 완료됐을 때 라디오 센터에서 전파를 보내는 것처럼Controller에게 신호를 보내는 것입니다.
+- `Model`은 `Observer` 패턴의 **`Notification`**과 **`KVO`**(`Key Value Observation`)를 통해 `Controller`에게 알립니다.
+    - `Notification`과 `KVO`는 일을 수행하는 객체(publisher)가 진행하던 작업이 끝나면 자신들을 구독 중인 객체들(`subscribers`)에게 신호를 보내는 방식입니다.
+    - 간단하게 설명하자면, 작업이 완료됐을 때 라디오 센터에서 전파를 보내는 것처럼 `Controller`에게 신호를 보내는 것입니다.
 
 </details>
 
@@ -57,29 +57,29 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 - **단점**
     ![](https://hackmd.io/_uploads/r1UyL0aVh.png)
-    - 우선 위의 사진과 같이 View와 Controller가 너무 **밀접하게** 연결되어 있습니다.
-    - ViewController에서 볼 수 있듯이, View와 Controller가 붙어 있으며, Controller가 View의 Life Cycle까지 관리하기 때문에 View와 Controller를 분리하기 어렵습니다.
+    - 우선 위의 사진과 같이 `View`와 `Controller`가 너무 **밀접하게** 연결되어 있습니다.
+    - `ViewController`에서 볼 수 있듯이, `View`와 `Controller`가 붙어 있으며, `Controller`가 `View`의 `Life Cycle`까지 관리하기 때문에 `View`와 `Controller`를 분리하기 어렵습니다.
     - 이렇게 되면 재사용성이 떨어지고, 유닛 테스트를 진행하기 힘들어집니다.
-    - 또한 대부분의 코드가 Controller에 **밀집될 수 있습니다**.
-    - Life Cycle 관리 뿐만아니라, delegate나 datasource 관리, 네트워크 요청, DB에 데이터 요청 등 많은 코드가 Controller에 작성되면 Controller의 크기는 비대해지고 내부 구조는 복잡해지게 됩니다.
-    - 이런 상황을 비유해 많은 사람들이 Massive View Controller라고 부르기도 합다.
+    - 또한 대부분의 코드가 `Controller`에 **밀집될 수 있습니다**.
+    - `Life Cycle` 관리 뿐만아니라, `delegate`나 `datasource` 관리, 네트워크 요청, DB에 데이터 요청 등 많은 코드가 `Controller`에 작성되면 `Controller`의 크기는 비대해지고 내부 구조는 복잡해지게 됩니다.
+    - 이런 상황을 비유해 많은 사람들이 `Massive View Controller`라고 부르기도 합다.
     - 이렇게 복잡해진 코드는 프로젝트 규모가 커질수록 유지보수하기 힘들게 만듭니다.
 - [참고 - 동영상](https://www.edwith.org/swiftapp/lecture/26620?isDesc=false)
 
 ### ✅ NotificationCenter
-- NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
+- `NotificationCenter`는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
   - text
   - text
-- addObserver(_:selector:name:object:) method
+- `addObserver``(_:selector:name:object:) method`
   - 이벤트를 수신 대상 객체에 등록합
-- post(name:object:) method
+- `post``(name:object:) method`
   - 이벤트를 발생
 - 
-- object parameter
-  - object 매개변수는 이벤트의 발송 객체를 지정하는 역할을 합니다. 이 값을 nil로 지정하면 모든 객체로부터 이벤트를 수신할 수 있습니다. 하지만, 발송 객체를 지정하면 해당 객체에서만 발생한 이벤트를 수신할 수 있습니다. 따라서 object 매개변수는 이벤트 수신의 범위를 제한하는 데 사용할 수 있습니다.
-  - object 파라미터에 등록 가능한 것은 NSObject 클래스나 NSObject 클래스를 상속하는 클래스의 인스턴스입니다.
-  - object에는 특정 객체 userInfo라는 키-값 쌍 데이터를 함께 보낼 수 있습니다.
-  - addObserver에서의 object 매개변수는 옵저버가 관찰할 객체를 지정하는 역할을 하고, post에서의 object 매개변수는 Notification에 추가적인 정보를 담아 전송할 객체를 지정하는 역할을 합니다.
+- `object parameter`
+  - `object` 매개변수는 이벤트의 발송 객체를 지정하는 역할을 합니다. 이 값을 `nil`로 지정하면 모든 객체로부터 이벤트를 수신할 수 있습니다. 하지만, 발송 객체를 지정하면 해당 객체에서만 발생한 이벤트를 수신할 수 있습니다. 따라서 `object` 매개변수는 이벤트 수신의 범위를 제한하는 데 사용할 수 있습니다.
+  - `object` 파라미터에 등록 가능한 것은 `NSObject` 클래스나 `NSObjec` 클래스를 상속하는 클래스의 인스턴스입니다.
+  - `object`에는 특정 객체 `userInfo`라는 키-값 쌍 데이터를 함께 보낼 수 있습니다.
+  - `addObserver`에서의 `object` 매개변수는 옵저버가 관찰할 객체를 지정하는 역할을 하고, `post`에서의 `object` 매개변수는 `Notification`에 추가적인 정보를 담아 전송할 객체를 지정하는 역할을 합니다.
 - [참고](참고링크)
 
 ### ✅ Title1
