@@ -23,16 +23,21 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
   - text
 - [참고](참고링크)
 
-### ✅ Title1
-- small title
-  - text
-  - text
+### ✅ MVC 패턴
+- 정의
+  - 애플에서 기본적으로 지원하는 디자인 패턴
+  - `Model + View + Controller`구조의 아키텍처 패턴
 
-- small title
-  - text
-  - text
+- 영역
+  - Model : 앱의 데이터와 비즈니스 로직을 갖고 있습니다
+  - View : 사용자에게 데이터를 보여주거나 UI를 담당합니다.
+  - Controller : Model과 View의 중간다리 열할로 View로부터 사용자의 action을 받아 Model에게 어떤 작업을 해야하는지 알려주거나, Model의 데이터 변화를 View에게 전달하여 View를 어떻게 업데이트 할지 알려줍니다.
 
-- [참고](참고링크)
+- 대화 방법
+  - Controller는 Model과 View에 직접 지시를 할 수 있지만 Model과 View는 Controller에 직접적으로 알릴 수 없습니다.
+![스크린샷 2023-05-14 오후 12 14 30](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/8db853e5-4811-462c-9ca5-90cf981d3d30)
+
+- [참고](https://velog.io/@nnnyeong/iOS-MVC-MVVM-Architecture-Pattern)
 
 ### ✅ NotificationCenter
 - NotificationCenter는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
