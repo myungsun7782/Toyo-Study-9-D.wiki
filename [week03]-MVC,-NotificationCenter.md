@@ -72,7 +72,7 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
   - text
   - text
 - `addObserver(_:selector:name:object:) method`
-  - 이벤트를 수신 대상 객체에 등록합
+  - 이벤트를 수신 대상 객체에 등록함
 - `post(name:object:) method`
   - 이벤트를 발생
 - 
@@ -89,7 +89,7 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
   - `IBAction`은 `Event`가 일어난 경우 호출되는 `Action`을 정의해둔 것이고, `IBOutlet`은 값에 접근하기 위한 변수라고 보면 편할 것 같습니다.
 
 - 정의
-  - 일단, `Action`과 `Outlet`은 어느 정도 의미가 짐작이 됩니다. 말 그대로 `Action`은 입력이 들어왔을때 어떤 행동을 할 지를 나타내고 `Outlet`은 데이터를 가져오는 것이다. 앞에 있는 `IB`는 `Interface Builder`의 약자입니다. 즉, `IBAction`은 `Interface Builder`를 통해 받아온 정보로 `Action`을 수행하겠다는 의미입니다.
+  - 일단, `Action`과 `Outlet`은 어느 정도 의미가 짐작이 됩니다. 말 그대로 `Action`은 입력이 들어왔을때 어떤 행동을 할 지를 나타내고 `Outlet`은 데이터를 가져오는 것입니다. 앞에 있는 `IB`는 `Interface Builder`의 약자입니다. 즉, `IBAction`은 `Interface Builder`를 통해 받아온 정보로 `Action`을 수행하겠다는 의미입니다.
 
 ### ✅ Title1
 - small title
