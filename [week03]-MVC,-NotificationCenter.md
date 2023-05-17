@@ -69,13 +69,11 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 ### ✅ NotificationCenter
 - `NotificationCenter`는 "발송한 객체"와 "수신 대상 객체" 간의 메시지 전달 시스템을 구현하는 데 사용되는 클래스입니다. 
-  - text
-  - text
 - `addObserver(_:selector:name:object:) method`
   - 이벤트를 수신 대상 객체에 등록함
 - `post(name:object:) method`
   - 이벤트를 발생
-- 
+
 - `object parameter`
   - `object` 매개변수는 이벤트의 발송 객체를 지정하는 역할을 합니다. 이 값을 `nil`로 지정하면 모든 객체로부터 이벤트를 수신할 수 있습니다. 하지만, 발송 객체를 지정하면 해당 객체에서만 발생한 이벤트를 수신할 수 있습니다. 따라서 `object` 매개변수는 이벤트 수신의 범위를 제한하는 데 사용할 수 있습니다.
   - `object` 파라미터에 등록 가능한 것은 `NSObject` 클래스나 `NSObjec` 클래스를 상속하는 클래스의 인스턴스입니다.
@@ -90,18 +88,6 @@ Week03 에서는 스토리보드에서 UI컴포넌트들의 액션을 ViewContro
 
 - 정의
   - 일단, `Action`과 `Outlet`은 어느 정도 의미가 짐작이 됩니다. 말 그대로 `Action`은 입력이 들어왔을때 어떤 행동을 할 지를 나타내고 `Outlet`은 데이터를 가져오는 것입니다. 앞에 있는 `IB`는 `Interface Builder`의 약자입니다. 즉, `IBAction`은 `Interface Builder`를 통해 받아온 정보로 `Action`을 수행하겠다는 의미입니다.
-
-### ✅ Title1
-- small title
-  - text
-  - text
-
-- small title
-  - text
-  - text
-
-- [참고](참고링크)
-
 
 <br/>
 
