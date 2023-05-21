@@ -143,8 +143,11 @@ Week04 에서는 `View Life Cycle`과 관련된 메서드가 언제, 어떤 상�
 - `View State Method`에 대해서 이야기할 때 `break point`를 찍어가면서 실제로 호출되는 모습을 볼 수 있어서 좋았습니다!
 
 ### Karen 🦦
-
-
+- myungsun의 설명으로 `Delegate Pattern`에 대해서 한 발짝 더 다가설 수 있었던 것 같습니다.
+- 팀원들과 얘기를 나누다 보니 나는 미쳐 생각하지 못한 곳에서의 질문과 발견을 할 수 있어서 도움이 많이 되었습니다.
+   - ex) `Debug View Hierarchy`보는 방법과 View Life Cycle를 바라보는 관점
+- `segue`에서 화면 전환하는 방법을 설정해줄 수 있는 것을 찾아보는 재미가 있었던 것 같습니다. 코드로만 작성하다가 tool을 만져서 바꿀 수 있는 부분이 
+바로 적용하고 확인이 가능하니 한결 수월했던 것 같습니다.
 
 ### Kyungmin
 
