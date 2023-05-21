@@ -134,7 +134,7 @@ Week04 에서는 `View Life Cycle`과 관련된 메서드가 언제, 어떤 상�
 - delegate 패턴의 단점
   - notification에 비해 많은 줄의 코드가 필요
   - 많은 객체들에게 이벤트를 알려주어야할 때에는 비효율적
-  - 사용하기 전에 delegate에 nil이 들어가지 않게 주의애햐 함
+  - 사용하기 전에 delegate에 nil이 들어가지 않게 주의해야 함
 
 <br/>
 
