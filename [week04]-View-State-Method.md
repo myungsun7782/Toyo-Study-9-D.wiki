@@ -132,8 +132,10 @@ Week04 에서는 `View Life Cycle`과 관련된 메서드가 언제, 어떤 상�
 ## 💭 느낀 점
 
 ### Mary
-
-
+- 같은 Modal이어도 presentation style에 따라 state method가 다르게 호출된다는 것을 배웠습니다.
+- Segue로 화면전환을 하기 전에 `prepare` 메서드가 실행된다는 것을 배웠습니다.
+- 명선 주도로 `Delegate Pattern`도 적용해보고, 팀원들과 해당 패턴의 장단점에 대해 얘기를 나눔으로써 이해에 많은 도움이 되었습니다.
+- 이번 주 학습내용 외에도 프로젝트를 진행하면서 궁금한 부분들을 공유할 수 있어서 좋았습니다.
 
 ### myungsun
 
