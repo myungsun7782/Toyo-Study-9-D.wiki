@@ -59,6 +59,12 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 |Aggregation(집합 관계)|- 클래스 사이에서 전체 또는 부분 같은 관계<br>- 한 클래스가 다른 클래스를 내부 프로퍼티로 가지고 있지만 라이프 타임이 독립적인 관계|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/15049802-4e1e-4294-8db2-45d15b251e70" width = ""/> |
 |Composition(합성 관계)|- 클래스 사이에서 전체 또는 부분 같은 관계<br>- 한 클래스가 다른 클래스를 직접 생성하고 내부 프로퍼티에 할당하여 가지고 있어 라이프 타임이 종속적인 관계|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/684868df-43e9-4294-8975-f265f44e9da8" width = ""/> |
 
+#### 🔃Automatic Initializer Inheritance
+- 서브클래스는 기본적으로 슈퍼클래스의 이니셜라이저를 상속받지 않습니다.
+- 그러나 다음과 같은 조건 충족되면 슈퍼클래스의 이니셜라이저가 자동으로 상속됩니다. 
+  - 서브클래스가 지정 이니셜라이저를 정의하지 않는 경우, 모든 슈퍼클래스의 지정 이니셜라이저를 자동으로 상속받습니다.
+  - 서브클래스가 슈퍼클래스의 모든 지정 이니셜라이저를 구현한다면 (위의 방식으로 상속받거나, 사용자가 정의한 경우), 서브클래스는 슈퍼클래스의 모든 편의 이니셜라이저도 자동으로 상속받습니다.
+
 #### 🕒시퀀스 다이어그램
 | 유형  | 의미 | 그림 |
 | :--------: | :-------- | :--------: |
@@ -88,12 +94,6 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 | 반복(Loop)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/bed5baa0-6943-470c-90e3-59758c010fd0" width = "450"/>| 
 | 대안(Alternative)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/6b8001c3-891f-4b26-957d-b3381ab4b84b" width = "450"/>| 
 | 병렬(Parallel)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/27de7132-cfbc-4c0c-a455-9b3301cda010" width = "450"/>| 
-
-#### Automatic Initializer Inheritance
-- 서브클래스는 기본적으로 슈퍼클래스의 이니셜라이저를 상속받지 않습니다.
-- 그러나 다음과 같은 조건 충족되면 슈퍼클래스의 이니셜라이저가 자동으로 상속됩니다. 
-  - 서브클래스가 지정 이니셜라이저를 정의하지 않는 경우, 모든 슈퍼클래스의 지정 이니셜라이저를 자동으로 상속받습니다.
-  - 서브클래스가 슈퍼클래스의 모든 지정 이니셜라이저를 구현한다면 (위의 방식으로 상속받거나, 사용자가 정의한 경우), 서브클래스는 슈퍼클래스의 모든 편의 이니셜라이저도 자동으로 상속받습니다.
 
 #### ✅ 참고 링크
 - [블로그 - 클래스 다이어그램 접근제한자](https://rldd.tistory.com/m/365)
