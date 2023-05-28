@@ -161,4 +161,9 @@ Week04 에서는 `View Life Cycle`과 관련된 메서드가 언제, 어떤 상�
 바로 적용하고 확인이 가능하니 한결 수월했던 것 같습니다.
 
 ### Kyungmin
+- 화면전환 `presentationStyle`이 `fullScreen`방식이 아닌 `popOver`방식일때 뒤에 깔리는 View에 대한 `ViewStateMetod`가 어떤 것도 실행되지 않는다는 사실을 알게 됐습니다.
+- `View State Method`에 시점을 정확하게 파악 할 수 있었습니다.
+- protocol에 대해 좀 더 명확히 이해 할 수 있었습니다.
+- 처음 `Delegate Pattern`에 대해 공부했을때는 누가 `protocol`을 채택하는지, 위임하는지에 대한 이해가 모호했는데 스터디를 통해 알게됐습니다.
+- `View State Method`에 시점을 정확하게 파악 할 수 있었습니다.
 
