@@ -51,7 +51,7 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 - 3️⃣ 클래스 다이어그램 관계
 
 | 관계  | 의미 | 기호 |
-| :--------: | :-------- | :--------: |
+| :--------: |-| :--------: |
 |Association(연관 관계)|- 다른 객체의 참조를 가지는 인스턴스 변수를 가지고 있을 때|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/1291d0df-1584-4422-8f30-1e9f9a3b1d48" width = ""/> |
 |Dependency(의존 관계)|- 한 클래스가 다른 클래스를 참조하는 관계<br>- 한 클래스의 내부 프로퍼티에 저장하지 않고 사용하는 관계 (하나의 타입이 다른 타입내의 `parameter` 또는 `return value`일때)|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/142de438-cca5-46cd-94fc-fed1c5495cf1" width = ""/> |
 |Generalization(일반화 관계)|- 상속을 나타내는 관계<br>- 한 클래스가 다른 클래스를 포함하는 상위 개념일 때|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/88d9ea5a-7592-4fdc-93fa-4ef2706e97e5" width = ""/>|
@@ -66,8 +66,8 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
   - 서브클래스가 슈퍼클래스의 모든 지정 이니셜라이저를 구현한다면 (위의 방식으로 상속받거나, 사용자가 정의한 경우), 서브클래스는 슈퍼클래스의 모든 편의 이니셜라이저도 자동으로 상속받습니다.
 
 #### 🕒시퀀스 다이어그램
-| 유형  | 의미 | 그림 |
-| :--------: | :-------- | :--------: |
+| 유 형  | 의 미 | 그 림 |
+| :--------: |-| :--------: |
 | 객체와 생명선(Lifeline)    | 객체(활동 주체)는 직사각형으로 표현<br>라이프라인은 객체에서 이어지는 점선으로 표현<br>점선은 위에서 아래로 갈수록 시간의 경과를 의미<br>  |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/3abffaa7-8224-4f27-98b4-aefdb4e94d7a" width = "150"/>|
 | 활성 박스(Activation Box)    |aka. 활성(Activation) <br>생명선상에서 길다란 직사각형으로 표현 <br> 현재 객체가 어떤 활동을 하고 있음을 의미  |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/5ffe9a89-c767-48df-9580-e910e30113fb" width = "150"/>|
 | 메시지(Message)    | 메시지는 인스턴스 간 주고 받은 데이터로, 일반적으로 요청과 응답을 표현    | 아래표 참고    |
@@ -76,8 +76,8 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 - 메시지(Message)
     - 메시지는 인스턴스 간 주고 받은 데이터로, 일반적으로 요청과 응답을 표현
 
-| 유형 | 의미 | 그림 |
-| :--------: | :-------- | :--------: |
+| 유 형 | 의  미 | 그  림 |
+| :--------: |-| :--------: |
 | 동기 메시지(Synchronous message)    | 메시지 전송 객체가 계속하기 전까지 동기 메시지에 대한 응답을 기다림.<br> 프로그램 내 일반적인 함수 호출과 동일한 동작 방식의 메시지를 표현    |![스크린샷 2023-05-28 오전 2 22 04](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/b0a3b66f-1c33-4372-89a1-428437d0ec95)|
 | 비동기 메시지(Async message)     | 메시지 전송 객체가 계속하기 전까지 응답을 요구하기 않는 메시지.<br>전송 객체의 호출만을 표시.<br>보통 개별 쓰레드 간의 통신 및 새 쓰레드의 생성에 사용     |![스크린샷 2023-05-28 오전 2 22 19](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/af998e5e-e8dd-4840-84c3-f088c118ebdc)|
 | 자체 메시지(Self message)     |자신에게 보낸 메시지, 결과로 생성된 실행 발생이 전송 실행 위에 나타남.   |![스크린샷 2023-05-28 오전 2 22 30](https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/8ecb2781-4d66-4ff2-bb18-a1ab79084bcf)|
@@ -88,7 +88,7 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
     - 시퀀스 다이어그램에서 범위를 명시하기 위한 표현
     - 여러 생명선과 활성을 포괄적으로 감싸는 박스형태로 표현되며, 반복이나 대안 등 설정 가능
 
-| 유형| 그림 |
+| 유 형| 그 림 |
 | :--------: | :--------: |
 |옵션(Option)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/fd3a0681-4d6b-4740-9104-0edf2df5fcc1" width = "450"/>| 
 | 반복(Loop)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/bed5baa0-6943-470c-90e3-59758c010fd0" width = "450"/>| 
