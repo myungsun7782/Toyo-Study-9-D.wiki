@@ -19,8 +19,21 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 ## 🗒️ 배운 점
 
 ### ✅ UML(Unified Modeling Language)
-#### 클래스 다이어그램
-- swift 접근제한자
+<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/25dea96d-6631-4ef1-8e87-de8a5d6122ce" width = ""/>
+
+- 이번 스터디 에서는 여러가지 다이어그램 중 구조 다이어그램에서 클래스 다이어그램 과 행위 다이어그램에서 시퀀스 다이어그램에 대해 논의하고 공부했습니다. 
+
+#### ⭐️클래스 다이어그램
+- 1️⃣ 타입명시
+  - 타입의 이름 위나, 옆에 `<< >>`안에 명시 해줌
+  - `<<class>>`, `<<enum>>`, `<<protocol>>`
+- 2️⃣ swift 접근제한자
+    | 기호  | 의미 |
+    | :--------: | :--------: | 
+    |     +      |     public     |
+    |     -      |     private    |
+    |     #      |     internal   |
+    |     밑줄(_) |     static     |
   - `internal`
     - 접근 제한자를 명시하지 않은 경우의 기본값(in swift)
     - 동일한 모듈 내의 다른 요소들에게 접근 가능
@@ -28,21 +41,25 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
   - `public`
     - 어떤 모듈에서든 접근 가능
     - 다른 모듈에서 상속하고 재정의(override)가능
-    - public으로 선언된 클래스의 멤버들은 기본적으로 internal이고, 필요한 경우 멤버에 대해 public 접근 제한자를 명시적으로 선언해줘야함
+    - `public`으로 선언된 클래스의 멤버들은 기본적으로 `internal`이고, 필요한 경우 멤버에 대해 `public`접근 제한자를 명시적으로 선언해줘야함
+  - `static`
+    - 멤버를 선언하는 키워드 
+    - 타입 메서드, 타입 프로퍼티를 정의할때 사용  
+    - 재정의 불가능
+    - `class` 키워드를 사용하면 서브클래스에서 재정의할 수 있음
 
-| 기호  | 의미 |
-| :--------: | :--------: | 
-|     +      |     public     |
-|     -      |     private    |
-|     #      |     internal   |
-|     밑줄(_) |     static     |
+- 3️⃣ 클래스 다이어그램 관계
 
-- 클래스 다이어그램 관계
-| 유형  | 의미 | 그림 |
+| 관계  | 의미 | 기호 |
 | :--------: | :-------- | :--------: |
+|Association(연관 관계)|- 다른 객체의 참조를 가지는 인스턴스 변수를 가지고 있을 때|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/1291d0df-1584-4422-8f30-1e9f9a3b1d48" width = ""/> |
+|Dependency(의존 관계)|- 한 클래스가 다른 클래스를 참조하는 관계<br>- 한 클래스의 내부 프로퍼티에 저장하지 않고 사용하는 관계 (하나의 타입이 다른 타입내의 `parameter` 또는 `return value`일때)|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/142de438-cca5-46cd-94fc-fed1c5495cf1" width = ""/> |
+|Generalization(일반화 관계)|- 상속을 나타내는 관계<br>- 한 클래스가 다른 클래스를 포함하는 상위 개념일 때|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/88d9ea5a-7592-4fdc-93fa-4ef2706e97e5" width = ""/>|
+|Realization(실체화 관계)|- 프로토콜의 구현을 나타내는 관계<br>|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/b76da096-467b-487e-b211-eec3d17a1c2d" width = ""/> |
+|Aggregation(집합 관계)|- 클래스 사이에서 전체 또는 부분 같은 관계<br>- 한 클래스가 다른 클래스를 내부 프로퍼티로 가지고 있지만 라이프 타임이 독립적인 관계|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/15049802-4e1e-4294-8db2-45d15b251e70" width = ""/> |
+|Composition(합성 관계)|- 클래스 사이에서 전체 또는 부분 같은 관계<br>- 한 클래스가 다른 클래스를 직접 생성하고 내부 프로퍼티에 할당하여 가지고 있어 라이프 타임이 종속적인 관계|<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/74167204/684868df-43e9-4294-8975-f265f44e9da8" width = ""/> |
 
-
-#### 시퀀스 다이어그램
+#### 🕒시퀀스 다이어그램
 | 유형  | 의미 | 그림 |
 | :--------: | :-------- | :--------: |
 | 객체와 생명선(Lifeline)    | 객체(활동 주체)는 직사각형으로 표현<br>라이프라인은 객체에서 이어지는 점선으로 표현<br>점선은 위에서 아래로 갈수록 시간의 경과를 의미<br>  |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/3abffaa7-8224-4f27-98b4-aefdb4e94d7a" width = "150"/>|
@@ -72,12 +89,18 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 | 대안(Alternative)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/6b8001c3-891f-4b26-957d-b3381ab4b84b" width = "450"/>| 
 | 병렬(Parallel)    |<Img src = "https://github.com/myungsun7782/Toyo-Study-9-D/assets/124643896/27de7132-cfbc-4c0c-a455-9b3301cda010" width = "450"/>| 
 
+#### Automatic Initializer Inheritance
+- 서브클래스는 기본적으로 슈퍼클래스의 이니셜라이저를 상속받지 않습니다.
+- 그러나 다음과 같은 조건 충족되면 슈퍼클래스의 이니셜라이저가 자동으로 상속됩니다. 
+  - 서브클래스가 지정 이니셜라이저를 정의하지 않는 경우, 모든 슈퍼클래스의 지정 이니셜라이저를 자동으로 상속받습니다.
+  - 서브클래스가 슈퍼클래스의 모든 지정 이니셜라이저를 구현한다면 (위의 방식으로 상속받거나, 사용자가 정의한 경우), 서브클래스는 슈퍼클래스의 모든 편의 이니셜라이저도 자동으로 상속받습니다.
 
-
-### ✅ 참고 링크
+#### ✅ 참고 링크
 - [블로그 - 클래스 다이어그램 접근제한자](https://rldd.tistory.com/m/365)
+- [블로그 - 클래스 다이어그램 관계](https://zdodev.github.io/uml/swift/UML-Class-Diagram/)
 - [블로그 - 시퀀스 다이어그램](https://lxxyeon.tistory.com/89)
 - [IT위키 - 시퀀스 다이어그램](https://itwiki.kr/w/시퀀스_다이어그램)
+- [Apple Docs🍎: initialization](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/#Automatic-Initializer-Inheritance)
 
 <br/>
 
@@ -94,4 +117,8 @@ Week05 에서는 `class diagram`과 `sequence diagram`의 개념에 대해 논�
 - 스터디원분들 덕분에 놓치고 갈 수 있었던 부분도 캐치해서 심도있게 공부한 것 같습니다.
 - 스터디 시간이 남아서 별도로 세그뷰로 데이터 넘기는 방법도 설명해주셔서 감사합니다.(to 경민~)
 
-### Kyungmin
+### Kyungmin 🐼
+- 항상 다이어그램을 제대로 공부한 적이 없었는데 다이어그램을 소통을 위한 언어라고 생각하고나니 좀 더 심도 있게 공부할 수 있었습니다.
+- 클래스 다이어그램에서 연관관계와 의존관계에대해 모호한 부분이 있었는데 개념이 좀 더 명확해졌습니다.
+- 시퀀스 다이어그램에 대해 좀 더 자세히 공부할 수 있었습니다.
+- 혼자 공부할때에 비해 스터디를 함으로써 놓치기 쉬운 부분을 꼼꼼히 공부하고 있습니다.
